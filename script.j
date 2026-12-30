@@ -467,8 +467,7 @@ topBtn.style.display = "none";
    Instagram
 </a>
 
-<script src="script.js"></script>
-
+<script type="module" src="script.js"></script>
 <a href="https://wa.me/919444305242"
    class="floating-whatsapp"
    target="_blank"
