@@ -1,34 +1,9 @@
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-
-import {
-    getFirestore,
-    collection,
-    addDoc,
-    serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
-// FIREBASE CONFIGURATION
-const firebaseConfig = {
-    apiKey: "AIzaSyDePi49xbwKgA3_fDtBMJYqpL733CsKkJg",
-    authDomain: "neura-acupuncture.firebaseapp.com",
-    projectId: "neura-acupuncture",
-    storageBucket: "neura-acupuncture.firebasestorage.app",
-    messagingSenderId: "429064753557",
-    appId: "1:429064753557:web:a9f2513873f285a8f6e69c",
-    measurementId: "G-HDWXKCQKQD"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
-
 // APPOINTMENT DATE
 const appointmentDate = document.getElementById("appointmentDate");
 
 if (appointmentDate) {
     const today = new Date();
-
     const localDate = [
         today.getFullYear(),
         String(today.getMonth() + 1).padStart(2, "0"),
@@ -43,9 +18,7 @@ if (appointmentDate) {
 const appointmentForm = document.getElementById("appointmentForm");
 
 if (appointmentForm) {
-
-    appointmentForm.addEventListener("submit", async function (e) {
-
+    appointmentForm.addEventListener("submit", function (e) {
         e.preventDefault();
 
         const name = document.getElementById("patientName").value.trim();
@@ -69,65 +42,16 @@ if (appointmentForm) {
             "https://wa.me/" + clinicNumber +
             "?text=" + encodeURIComponent(message);
 
-        const whatsappWindow = window.open("about:blank", "_blank");
-
-        const submitButton = appointmentForm.querySelector(
-            'button[type="submit"]'
-        );
-
-        if (submitButton) {
-            submitButton.disabled = true;
-            submitButton.textContent = "Please wait...";
-        }
-
-        try {
-
-            await addDoc(collection(db, "appointments"), {
-                patientName: name,
-                patientPhone: phone,
-                appointmentDate: date,
-                appointmentTime: time,
-                treatment: treatment,
-                status: "Pending",
-                createdAt: serverTimestamp()
-            });
-
-            if (whatsappWindow) {
-                whatsappWindow.location.href = whatsappURL;
-            } else {
-                window.location.href = whatsappURL;
-            }
-
-        } catch (error) {
-
-            console.error("Appointment saving error:", error);
-
-            if (whatsappWindow) {
-                whatsappWindow.close();
-            }
-
-            alert("Appointment could not be saved. Please try again.");
-
-        } finally {
-
-            if (submitButton) {
-                submitButton.disabled = false;
-                submitButton.textContent = "Book Appointment via WhatsApp";
-            }
-
-        }
-
+        window.open(whatsappURL, "_blank");
     });
 }
 
 
 // FAQ ACCORDION
 document.querySelectorAll(".faq-question").forEach(button => {
-
     button.addEventListener("click", () => {
         button.parentElement.classList.toggle("active");
     });
-
 });
 
 
@@ -137,16 +61,12 @@ const fadeSections = document.querySelectorAll("section");
 if ("IntersectionObserver" in window) {
 
     const fadeObserver = new IntersectionObserver((entries, observer) => {
-
         entries.forEach(entry => {
-
             if (entry.isIntersecting) {
                 entry.target.classList.add("show");
                 observer.unobserve(entry.target);
             }
-
         });
-
     }, {
         threshold: 0.05,
         rootMargin: "0px 0px 30px 0px"
@@ -158,9 +78,7 @@ if ("IntersectionObserver" in window) {
     });
 
 } else {
-
     fadeSections.forEach(section => {
         section.classList.add("show");
     });
-
 }
