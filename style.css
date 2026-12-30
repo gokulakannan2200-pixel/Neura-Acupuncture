@@ -2130,3 +2130,75 @@ footer a:focus-visible {
         padding-right: 15px;
     }
 }
+
+
+/* =================================
+   PERFORMANCE OPTIMIZATION
+================================= */
+
+/* Smooth and lightweight scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Optimize reveal animations */
+.reveal,
+.fade-section {
+    transition-property: opacity, transform;
+    transition-duration: 0.45s;
+    transition-timing-function: ease-out;
+}
+
+/* Reduce heavy effects on mobile */
+@media (max-width: 768px) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal,
+    .fade-section {
+        transition-duration: 0.25s;
+    }
+
+    .treatment-card,
+    .condition-container .treatment-card,
+    .treatment-box,
+    .treatment-item,
+    .service-box,
+    .service-item {
+        transition: none;
+    }
+
+    .treatment-card:hover,
+    .condition-container .treatment-card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .floating-whatsapp {
+        transition: none;
+    }
+}
+
+/* Optimize images */
+img {
+    max-width: 100%;
+}
+
+/* Optimize embedded map */
+.map-container iframe,
+.map-card iframe {
+    max-width: 100%;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}

@@ -1,67 +1,88 @@
 
-document.getElementById("appointmentDate").min =
-  new Date().toISOString().split("T")[0];
+// APPOINTMENT DATE
+const appointmentDate = document.getElementById("appointmentDate");
 
-document.getElementById("appointmentForm")
-.addEventListener("submit", function(e) {
-  e.preventDefault();
+if (appointmentDate) {
+    const today = new Date();
+    const localDate = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, "0"),
+        String(today.getDate()).padStart(2, "0")
+    ].join("-");
 
-  const name = document.getElementById("patientName").value.trim();
-  const phone = document.getElementById("patientPhone").value.trim();
-  const date = document.getElementById("appointmentDate").value;
-  const time = document.getElementById("appointmentTime").value;
-  const treatment = document.getElementById("treatment").value.trim();
+    appointmentDate.min = localDate;
+}
 
-  const clinicNumber = "919444305242";
 
-  const message =
-    "Hello Neura Acupuncture!\n\n" +
-    "*New Appointment Request*\n\n" +
-    "Patient Name: " + name + "\n" +
-    "Phone Number: " + phone + "\n" +
-    "Preferred Date: " + date + "\n" +
-    "Preferred Time: " + time + "\n" +
-    "Treatment: " + treatment;
+// APPOINTMENT FORM
+const appointmentForm = document.getElementById("appointmentForm");
 
-  const whatsappURL =
-    "https://wa.me/" + clinicNumber +
-    "?text=" + encodeURIComponent(message);
+if (appointmentForm) {
+    appointmentForm.addEventListener("submit", function (e) {
+        e.preventDefault();
 
-  window.open(whatsappURL, "_blank");
-});
+        const name = document.getElementById("patientName").value.trim();
+        const phone = document.getElementById("patientPhone").value.trim();
+        const date = appointmentDate.value;
+        const time = document.getElementById("appointmentTime").value;
+        const treatment = document.getElementById("treatment").value.trim();
+
+        const clinicNumber = "919444305242";
+
+        const message =
+            "Hello Neura Acupuncture!\n\n" +
+            "*New Appointment Request*\n\n" +
+            "Patient Name: " + name + "\n" +
+            "Phone Number: " + phone + "\n" +
+            "Preferred Date: " + date + "\n" +
+            "Preferred Time: " + time + "\n" +
+            "Treatment: " + treatment;
+
+        const whatsappURL =
+            "https://wa.me/" + clinicNumber +
+            "?text=" + encodeURIComponent(message);
+
+        window.open(whatsappURL, "_blank");
+    });
+}
 
 
 // FAQ ACCORDION
-
 document.querySelectorAll(".faq-question").forEach(button => {
-
-  button.addEventListener("click", () => {
-
-    const currentItem = button.parentElement;
-
-    currentItem.classList.toggle("active");
-
-  });
-
+    button.addEventListener("click", () => {
+        button.parentElement.classList.toggle("active");
+    });
 });
 
 
-// Scroll Reveal Animation
-
+// OPTIMIZED SCROLL REVEAL
 const fadeSections = document.querySelectorAll("section");
 
-const fadeObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("show");
-            fadeObserver.unobserve(entry.target);
-        }
-    });
-}, {
-    threshold: 0.15
-});
+if ("IntersectionObserver" in window) {
 
-fadeSections.forEach((section) => {
-    section.classList.add("fade-section");
-    fadeObserver.observe(section);
-});
+    const fadeObserver = new IntersectionObserver((entries, observer) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                observer.unobserve(entry.target);
+            }
+
+        });
+
+    }, {
+        threshold: 0.05,
+        rootMargin: "0px 0px 30px 0px"
+    });
+
+    fadeSections.forEach(section => {
+        section.classList.add("fade-section");
+        fadeObserver.observe(section);
+    });
+
+} else {
+    fadeSections.forEach(section => {
+        section.classList.add("show");
+    });
+}
