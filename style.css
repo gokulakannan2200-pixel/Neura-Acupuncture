@@ -834,7 +834,8 @@ header {
 #topBtn {
     position: fixed;
     bottom: 25px;
-    right: 25px;
+    left: 25px;
+    right: auto;
     width: 45px;
     height: 45px;
     border: none;
@@ -1038,12 +1039,13 @@ header {
     border-radius: 50px;
     text-decoration: none;
     font-weight: bold;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    transition: 0.3s;
+    box-shadow: none !important;
+    filter: none !important;
+    transition: background 0.3s;
 }
 
 .floating-whatsapp:hover {
-    transform: scale(1.08);
+    transform: none;
     background: #174b3b;
 }
 
@@ -1218,5 +1220,913 @@ nav,
         font-size: 11px;
         padding: 9px 22px;
         letter-spacing: 1.5px;
+    }
+}
+
+.clinic-header {
+  display: flex;
+  align-items: center; /* logo-vum text-um vertical-aa center-la varum */
+  gap: 12px; /* logo-kum clinic name-kum idaiyil space */
+}
+
+.clinic-logo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain; /* logo cut aagama / stretch aagama irukum */
+  flex-shrink: 0; /* screen chinna-dhaanaalum logo shrink aagadhu */
+}
+
+.clinic-name {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-container img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.logo-container h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+
+/* APPOINTMENT BOOKING */
+
+.appointment-section {
+  padding: 80px 20px;
+  background: #f5f8f3;
+}
+
+.appointment-container {
+  max-width: 850px;
+  margin: auto;
+  padding: 45px;
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid #e4e9df;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.05);
+}
+
+.appointment-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.appointment-tag {
+  color: #b39450;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.appointment-heading h2 {
+  color: #234b38;
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+.appointment-heading p {
+  color: #777;
+  line-height: 1.7;
+}
+
+.appointment-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.appointment-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.appointment-field label {
+  color: #234b38;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.appointment-field input,
+.appointment-field textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dce3d9;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.appointment-field input:focus,
+.appointment-field textarea:focus {
+  border-color: #b39450;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.appointment-btn {
+  width: 100%;
+  margin-top: 25px;
+  padding: 16px;
+  border: none;
+  border-radius: 9px;
+  background: #234b38;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.appointment-btn:hover {
+  background: #b39450;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+  .appointment-section {
+    padding: 50px 15px;
+  }
+
+  .appointment-container {
+    padding: 25px 18px;
+  }
+
+  .appointment-heading h2 {
+    font-size: 25px;
+  }
+
+  .appointment-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+}
+
+
+/* APPOINTMENT BOOKING */
+
+.appointment-section {
+  padding: 80px 20px;
+  background: #f5f8f3;
+}
+
+.appointment-container {
+  max-width: 850px;
+  margin: auto;
+  padding: 45px;
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid #e4e9df;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.05);
+}
+
+.appointment-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.appointment-tag {
+  color: #b39450;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.appointment-heading h2 {
+  color: #234b38;
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+.appointment-heading p {
+  color: #777;
+  line-height: 1.7;
+}
+
+.appointment-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.appointment-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.appointment-field label {
+  color: #234b38;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.appointment-field input,
+.appointment-field textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dce3d9;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.appointment-field input:focus,
+.appointment-field textarea:focus {
+  border-color: #b39450;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.appointment-btn {
+  width: 100%;
+  margin-top: 25px;
+  padding: 16px;
+  border: none;
+  border-radius: 9px;
+  background: #234b38;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.appointment-btn:hover {
+  background: #b39450;
+}
+
+@media (max-width: 600px) {
+  .appointment-section {
+    padding: 50px 15px;
+  }
+
+  .appointment-container {
+    padding: 25px 18px;
+  }
+
+  .appointment-heading h2 {
+    font-size: 25px;
+  }
+
+  .appointment-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+}
+
+
+/* APPOINTMENT TIME DROPDOWN */
+
+.appointment-field select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dce3d9;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 14px;
+  background: #fff;
+  color: #234b38;
+  outline: none;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.appointment-field select:focus {
+  border-color: #b39450;
+  box-shadow: 0 0 0 3px rgba(179, 148, 80, 0.12);
+}
+
+.appointment-field select option {
+  color: #234b38;
+  padding: 10px;
+}
+
+.appointment-field select optgroup {
+  color: #b39450;
+  font-weight: 600;
+}
+
+.nav-appointment {
+  background: #234b38;
+  color: #ffffff !important;
+  padding: 10px 18px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.nav-appointment:hover {
+  background: #b39450;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+#appointment {
+  scroll-margin-top: 100px;
+}
+
+
+/* FAQ SECTION */
+
+.faq-section {
+  padding: 85px 20px;
+  background: #ffffff;
+}
+
+.faq-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.faq-heading span {
+  color: #b39450;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.faq-heading h2 {
+  color: #234b38;
+  font-size: 34px;
+  margin: 12px 0;
+}
+
+.faq-heading p {
+  color: #777;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.faq-container {
+  max-width: 800px;
+  margin: auto;
+}
+
+.faq-item {
+  border: 1px solid #e4e9df;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  overflow: hidden;
+  background: #f9faf7;
+}
+
+.faq-question {
+  width: 100%;
+  padding: 20px;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  color: #234b38;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq-question span {
+  color: #b39450;
+  font-size: 24px;
+  transition: 0.3s;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.faq-answer p {
+  padding: 0 20px 20px;
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.faq-item.active .faq-answer {
+  max-height: 200px;
+}
+
+.faq-item.active .faq-question span {
+  transform: rotate(45deg);
+}
+
+.faq-question:hover {
+  color: #b39450;
+}
+
+@media (max-width: 600px) {
+  .faq-section {
+    padding: 55px 18px;
+  }
+
+  .faq-heading h2 {
+    font-size: 26px;
+  }
+
+  .faq-question {
+    font-size: 14px;
+    padding: 17px;
+  }
+}
+
+.floating-whatsapp {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 55px;
+    height: 55px;
+    background: #25D366;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    text-decoration: none;
+    z-index: 9999;
+    box-shadow: none;
+    transition: 0.3s;
+}
+
+.floating-whatsapp:hover {
+    transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+    .floating-whatsapp {
+        width: 50px;
+        height: 50px;
+        bottom: 18px;
+        right: 18px;
+    }
+}
+
+.floating-whatsapp {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 55px;
+    height: 55px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    box-shadow: none;
+    transition: 0.3s ease;
+}
+
+.floating-whatsapp img {
+    width: 30px;
+    height: 30px;
+    filter: brightness(0) invert(1);
+}
+
+.floating-whatsapp:hover {
+    transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+    .floating-whatsapp {
+        width: 50px;
+        height: 50px;
+        bottom: 18px;
+        right: 18px;
+    }
+}
+
+.floating-whatsapp {
+    box-shadow: none !important;
+    border: none !important;
+    outline: none !important;
+    filter: none !important;
+}
+
+.floating-whatsapp img {
+    filter: brightness(0) invert(1);
+}
+
+.floating-whatsapp,
+.floating-whatsapp:hover,
+.floating-whatsapp:focus,
+.floating-whatsapp:active {
+    box-shadow: 0 0 0 transparent !important;
+    filter: none !important;
+    border: 0 !important;
+    outline: 0 !important;
+}
+
+.floating-whatsapp::before,
+.floating-whatsapp::after {
+    box-shadow: none !important;
+    filter: none !important;
+}
+
+@media screen and (max-width: 768px) {
+
+    .floating-whatsapp {
+        bottom: 18px;
+        right: 15px;
+        padding: 12px 16px;
+    }
+
+    #topBtn {
+        bottom: 18px;
+        left: 15px;
+        right: auto;
+    }
+
+    .book-appointment {
+        display: inline-block;
+        max-width: 100%;
+        text-align: center;
+    }
+
+}
+
+/* Premium Sage Green + Ivory Background */
+
+body {
+    background: #F7F8F1;
+    color: #26352D;
+}
+
+/* Section Backgrounds */
+section {
+    background-color: #F7F8F1;
+}
+
+/* Alternate Section */
+section:nth-of-type(even) {
+    background-color: #E8EFE5;
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: #174B3B;
+}
+
+/* Paragraphs */
+p {
+    color: #53645A;
+}
+
+/* Cards */
+.card,
+.service-card,
+.treatment-card {
+    background: #FFFFFF;
+    border: 1px solid #E1E9DE;
+    border-radius: 16px;
+}
+
+/* Buttons */
+button,
+.btn {
+    background: #174B3B;
+    color: #FFFFFF;
+}
+
+/* Hover */
+button:hover,
+.btn:hover {
+    background: #C5A46D;
+    color: #FFFFFF;
+}
+
+/* Mobile Background */
+@media screen and (max-width: 768px) {
+    body {
+        background: #F7F8F1;
+    }
+
+    section {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+}
+
+/* Premium Treatment Card Hover Effect */
+
+.treatment-card {
+    transition: all 0.3s ease;
+    border: 1px solid #E1E9DE;
+    border-radius: 16px;
+}
+
+.treatment-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(23, 75, 59, 0.12);
+    border-color: #C5A46D;
+}
+
+/* Mobile - Disable Hover Movement */
+@media (max-width: 768px) {
+    .treatment-card:hover {
+        transform: none;
+    }
+}
+
+/* Premium Card Hover Effect */
+
+.treatment-box,
+.treatment-item,
+.service-box,
+.service-item,
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    border: 1px solid #E1E9DE;
+    border-radius: 16px;
+}
+
+.treatment-box:hover,
+.treatment-item:hover,
+.service-box:hover,
+.service-item:hover,
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(23, 75, 59, 0.12);
+    border-color: #C5A46D;
+}
+
+@media (max-width: 768px) {
+    .treatment-box:hover,
+    .treatment-item:hover,
+    .service-box:hover,
+    .service-item:hover,
+    .card:hover {
+        transform: none;
+    }
+}
+
+/* Premium Website Typography */
+
+h1, h2, h3 {
+    font-family: 'Georgia', serif;
+    letter-spacing: 0.4px;
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: clamp(30px, 4vw, 48px);
+}
+
+h2 {
+    font-size: clamp(25px, 3vw, 36px);
+}
+
+h3 {
+    font-size: 21px;
+}
+
+p {
+    line-height: 1.8;
+    letter-spacing: 0.2px;
+}
+
+/* Mobile Typography */
+@media (max-width: 768px) {
+    h1 {
+        line-height: 1.25;
+    }
+
+    h2 {
+        line-height: 1.35;
+    }
+
+    p {
+        line-height: 1.7;
+    }
+}
+
+/* Smooth Scroll Animation */
+
+html {
+    scroll-behavior: smooth;
+}
+
+.fade-section {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fade-section {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* Premium Button Effects */
+
+button,
+.btn,
+a.btn,
+.book-appointment {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+button:hover,
+.btn:hover,
+a.btn:hover,
+.book-appointment:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(23, 75, 59, 0.15);
+}
+
+/* Smooth Button Click */
+button:active,
+.btn:active {
+    transform: scale(0.97);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    button:hover,
+    .btn:hover,
+    a.btn:hover,
+    .book-appointment:hover {
+        transform: none;
+    }
+}
+
+/* Premium Footer Styling */
+
+footer {
+    background: linear-gradient(
+        135deg,
+        #174B3B,
+        #103629
+    );
+    color: #FFFFFF;
+    padding: 45px 20px 25px;
+    border-top: 3px solid #C5A46D;
+}
+
+footer h2,
+footer h3 {
+    color: #F7F8F1;
+}
+
+footer p,
+footer a {
+    color: #E8EFE5;
+}
+
+footer a {
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: #C5A46D;
+}
+
+footer a:focus-visible {
+    outline: 2px solid #C5A46D;
+    outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+    footer {
+        padding: 35px 18px 20px;
+        text-align: center;
+    }
+}
+
+/* Premium Back To Top Button */
+
+#topBtn {
+    width: 45px;
+    height: 45px;
+    border: 1px solid #C5A46D;
+    border-radius: 50%;
+    background: #174B3B;
+    color: #FFFFFF;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(23, 75, 59, 0.15);
+    transition: all 0.3s ease;
+}
+
+#topBtn:hover {
+    background: #C5A46D;
+    transform: translateY(-4px);
+}
+
+@media (max-width: 768px) {
+    #topBtn {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+/* Mobile Responsive - Premium Design */
+
+@media screen and (max-width: 768px) {
+
+    /* Botanical Background */
+    .botanical-section {
+        position: relative;
+        overflow: hidden;
+        padding: 45px 18px;
+    }
+
+    .botanical-section::before {
+        width: 65px;
+        height: 100px;
+        top: 10px;
+        right: -15px;
+    }
+
+    .botanical-section::after {
+        width: 65px;
+        height: 100px;
+        bottom: 10px;
+        left: -15px;
+    }
+
+    /* Gold Heading Line */
+    section h2 {
+        display: table;
+        max-width: 100%;
+        margin: 0 auto 25px;
+        padding-bottom: 12px;
+        text-align: center;
+        font-size: 25px;
+        line-height: 1.4;
+    }
+
+    section h2::after {
+        width: 50px;
+        height: 3px;
+        bottom: 0;
+    }
+
+    /* Prevent Horizontal Overflow */
+    body {
+        overflow-x: hidden;
+    }
+}
+
+/* Small Mobile Screens */
+@media screen and (max-width: 380px) {
+
+    section h2 {
+        font-size: 22px;
+    }
+
+    .botanical-section {
+        padding-left: 15px;
+        padding-right: 15px;
     }
 }

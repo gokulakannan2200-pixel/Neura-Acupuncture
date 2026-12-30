@@ -1,8 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="icon" type="image/jpeg" href="images/logo.jpg">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <header class="clinic-header">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#174B3B">
+<meta name="description" content="Neura Acupuncture offers natural wellness and acupuncture care. Contact us to enquire about appointments.">
+</header>
     <title>Neura Acupuncture | Natural Wellness & Care</title>
     <p class="women-badge">WOMEN'S ONLY</p>
 
@@ -24,9 +30,9 @@
     <a href="#contact">Contact</a>
 </nav>
 
-    <a href="tel:9444305242" class="book-btn">
-        Contact Us
-    </a>
+    <a href="#appointment" class="nav-appointment">
+  Book Appointment
+</a>
 </header>
 <section class="hero" id="home">
     <div class="hero-content">
@@ -44,13 +50,13 @@
         </p>
 
         <a href="tel:9444305242" class="hero-btn">
-            Book an Appointment →
+            Enquire Now →
         </a>
 
     </div>
 
 </section>
-<section class="about" id="about">
+<section id="about" class="botanical-section">
     <div class="about-content">
 
         <p class="section-tag">ABOUT NEURA ACUPUNCTURE</p>
@@ -95,7 +101,9 @@
     <div class="treatment-container">
 
         <div class="treatment-card">
-            <img src="images/acupuncture.jpg" alt="Acupuncture">
+            <img src="images/acupuncture.jpg"
+            alt="Acupuncture Treatment at Neura Clinic"
+            loading="lazy">
             <h3>Acupuncture</h3>
             <p>Traditional acupuncture-based wellness care.</p>
         </div>
@@ -199,6 +207,173 @@
 
 </section>
 
+
+<!-- APPOINTMENT BOOKING SECTION -->
+<section class="appointment-section" id="appointment">
+  <div class="appointment-container">
+
+    <div class="appointment-heading">
+      <span class="appointment-tag">BOOK YOUR VISIT</span>
+      <h2>Book Your Appointment</h2>
+      <p>
+        Take the first step towards natural wellness.
+        Fill in your details to request an appointment.
+      </p>
+    </div>
+
+    <form id="appointmentForm">
+
+      <div class="appointment-grid">
+
+        <div class="appointment-field">
+          <label for="patientName">Patient Name</label>
+          <input type="text" id="patientName"
+            placeholder="Enter your full name" required>
+        </div>
+
+        <div class="appointment-field">
+          <label for="patientPhone">Phone Number</label>
+          <input type="tel" id="patientPhone"
+            placeholder="Enter phone number"
+            pattern="[0-9]{10}" maxlength="10" required>
+        </div>
+
+        <div class="appointment-field">
+          <label for="appointmentDate">Preferred Date</label>
+          <input type="date" id="appointmentDate" required>
+        </div>
+
+        
+<div class="appointment-field">
+  <label for="appointmentTime">Preferred Time</label>
+
+  <select id="appointmentTime" required>
+    <option value="">Select your preferred time</option>
+
+    <optgroup label="Morning Session (8 AM - 1 PM)">
+      <option value="8:00 AM">8:00 AM</option>
+      <option value="9:00 AM">9:00 AM</option>
+      <option value="10:00 AM">10:00 AM</option>
+      <option value="11:00 AM">11:00 AM</option>
+      <option value="12:00 PM">12:00 PM</option>
+      <option value="1:00 PM">1:00 PM</option>
+    </optgroup>
+
+    <optgroup label="Evening Session (5 PM - 8 PM)">
+      <option value="5:00 PM">5:00 PM</option>
+      <option value="6:00 PM">6:00 PM</option>
+      <option value="7:00 PM">7:00 PM</option>
+      <option value="8:00 PM">8:00 PM</option>
+    </optgroup>
+  </select>
+</div>
+
+
+        <div class="appointment-field full-width">
+          <label for="treatment">Treatment Required</label>
+          <textarea id="treatment"
+            placeholder="Type your required treatment..."
+            rows="4" required></textarea>
+        </div>
+
+      </div>
+
+      <button type="submit" class="appointment-btn">
+        Book Appointment via WhatsApp
+      </button>
+
+    </form>
+  </div>
+</section>
+<!-- END APPOINTMENT BOOKING -->
+
+
+<!-- FAQ SECTION -->
+
+<section class="faq-section" id="faq">
+
+  <div class="faq-heading">
+    <span>HAVE QUESTIONS?</span>
+    <h2>Frequently Asked Questions</h2>
+    <p>Find answers to common questions about our treatments.</p>
+  </div>
+
+  <div class="faq-container">
+
+    <div class="faq-item">
+      <button class="faq-question">
+        What is acupuncture?
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        <p>
+          Acupuncture is a traditional therapy that involves
+          placing fine needles at specific points on the body.
+        </p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        Is acupuncture painful?
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        <p>
+          Acupuncture needles are very fine. Some people may
+          experience mild sensations during treatment.
+        </p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        How can I book an appointment?
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        <p>
+          You can book an appointment through our website
+          using the Book Appointment option.
+        </p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        What are the clinic timings?
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        <p>
+          Morning: 8:00 AM to 1:00 PM<br>
+          Evening: 5:00 PM to 8:00 PM
+        </p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        Is the clinic exclusively for women?
+        <span>+</span>
+      </button>
+      <div class="faq-answer">
+        <p>
+          Yes, Neura Acupuncture is exclusively for women.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- END FAQ SECTION -->
+
+
+<!-- PATIENT REVIEWS SECTION -->
+
+    
 <section class="contact" id="contact">
 
     <div class="contact-content">
@@ -290,6 +465,19 @@ topBtn.style.display = "none";
    target="_blank"
    class="instagram-btn">
    Instagram
+</a>
+
+<script src="script.js"></script>
+
+<a href="https://wa.me/919444305242"
+   class="floating-whatsapp"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Chat on WhatsApp">
+
+   <img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/whatsapp.svg"
+        alt="WhatsApp">
+
 </a>
 </body>
 </html>
